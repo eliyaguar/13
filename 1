@@ -1,0 +1,63 @@
+internal class Employee 
+{
+    private string name;
+    private string doljnost;
+    private double zp;
+    private string data;
+
+    public string Name { get { return name; } }
+    public string Doljnost { get { return doljnost; } }
+    public double Zp { get { return zp; } }
+    public string Data { get { return data; } }
+}
+
+
+
+
+ internal class meneger : Employee
+ {
+     private int razmer;
+     public void Sobranie()
+     {
+         Console.WriteLine("проведение собрания");
+     }
+ }
+
+
+
+ internal class Developer : meneger
+ {
+     private string language;
+     public void Code()
+     {
+         Console.WriteLine("написать код");
+     }
+ }
+
+
+
+  internal class Director : Developer
+  {
+      private string otdel;
+      public void Budjet()
+      {
+          Console.WriteLine("утвердить бюджет");
+      }
+  }
+
+
+
+
+ internal class Program
+ {
+     static void Main(string[] args)
+     {
+        meneger dasha = new meneger();
+         Developer alina = new Developer();
+         Director maxim =new Director();
+
+         maxim.Budjet();
+         alina.Code();
+         dasha.Sobranie();
+     }
+ }
